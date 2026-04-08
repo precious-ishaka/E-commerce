@@ -1,0 +1,16 @@
+import mongoose from "mongoose";
+
+const productSchema = new mongoose.Schema({
+    name:{type:String, require: true},
+    description: {type:String, require: true},
+    price: {type:Number, require: true},
+    image: {type:Array, require: true},
+    category: {type:String, require: true},
+    subCategory: {type:String, require: true},
+    sizes: {type:Array, require: true},
+    bestseller: {type:Boolean, default:false },
+    date: {type: Number}
+})
+
+
+export const productModel = mongoose.model("product", productSchema)
